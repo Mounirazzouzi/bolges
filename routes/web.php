@@ -18,13 +18,55 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+Route::prefix('posts')
+    
+    ->group(function () {
+        Route::get('/',[PostController::class,'index'])->name('index');
+        Route::get('/{post}',[PostController::class,'show'])->name('show');
+        Route::get('/{post}/comments',[PostController::class,'index'])->name('indext');
+        Route::get('/{post}/edit',[PostController::class,'edit'])->name('edit');
+        Route::put('/{post}',[PostController::class,'edit'])->name('edit');
+   
 
-Route::resource('posts', PostController::class);
-Route::resource('categories', CategoryController::class);
-Route::resource('tags', TagController::class);
+    });
 
-Route::post('comments', [CommentController::class, 'store']);
-Route::patch('comments/{comment}', [CommentController::class, 'update']);
-Route::delete('comments/{comment}', [CommentController::class, 'destroy']);
 
-Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Route::resource('posts', PostController::class);
+// Route::resource('categories', CategoryController::class);
+// Route::resource('tags', TagController::class);
+
+// Route::post('comments', [CommentController::class, 'store']);
+// Route::patch('comments/{comment}', [CommentController::class, 'update']);
+// Route::delete('comments/{comment}', [CommentController::class, 'destroy']);
+
+// Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');

@@ -10,18 +10,23 @@ use App\Models\Tag;
 
 class PostSeeder extends Seeder
 {
-    public function run(): void
-    {
-        $authors = User::where('role', 'author')->get();
+ 
 
-        Post::factory(50)->make()->each(function ($post) use ($authors) {
+public function run(): void
+{
+    $authors = User::where('role', 'author')->get();
 
-            $post->user_id = $authors->random()->id;
-            $post->save();
-            $categories = Category::inRandomOrder()->take(rand(1,3))->pluck('id');
-            $post->categories()->attach($categories);
-            $tags = Tag::inRandomOrder()->take(rand(2,5))->pluck('id');
-            $post->tags()->attach($tags);
-        });
-    }
+    Post::factory(50)->create([
+        'user_id' => $authors->random()->id
+    ])->each(function ($post) {
+
+        $post->categories()->attach(
+            Category::inRandomOrder()->take(rand(1,3))->pluck('id')
+        );
+
+        $post->tags()->attach(
+            Tag::inRandomOrder()->take(rand(2,5))->pluck('id')
+        );
+    });
+}
 }

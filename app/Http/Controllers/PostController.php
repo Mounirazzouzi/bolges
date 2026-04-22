@@ -12,6 +12,7 @@ class PostController extends Controller
 {
     public function index()
     {
+        $
         $posts = Post::where('status', 'published')
             ->with(['user', 'categories', 'tags'])
             ->withCount(['comments' => function ($q) {

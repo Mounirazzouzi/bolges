@@ -12,9 +12,7 @@ return new class extends Migration
    public function up(): void
     {
         Schema::table('posts', function (Blueprint $table) {
-            if (Schema::hasColumn('posts', 'auteur')) {
-                $table->dropColumn('auteur');
-            }
+           
             $table->string('featured_image')->nullable();
             $table->unsignedBigInteger('views_count')->default(0);
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
@@ -32,7 +30,7 @@ return new class extends Migration
                 'user_id'
             ]);
 
-            $table->string('auteur')->nullable();
+            // $table->string('auteur')->nullable();
         });
     }
 };
