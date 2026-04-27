@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Authcontroller;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\DashboardController;
@@ -26,9 +27,13 @@ Route::prefix('posts')
         Route::get('/{post}/comments',[PostController::class,'index'])->name('indext');
         Route::get('/{post}/edit',[PostController::class,'edit'])->name('edit');
         Route::put('/{post}',[PostController::class,'edit'])->name('edit');
-   
+
+        Route::get('/post', function () {return view('post');})->middleware('auth')->name('post');
+        
 
     });
+        Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+        Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 
 
 

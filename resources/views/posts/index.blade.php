@@ -8,11 +8,19 @@
 </head>
 <body>
     <h1>Posts List</h1>
-    <div class="">
-        <input type="search" placeholder="Search posts...">
-        <input type="submit" value="Search">
-        <input type="reset" value="Reset">
-    </div>
+    <form action="/posts" method="GET">
+    <input 
+        type="search" 
+        name="search"
+        value="{{ request('search') }}"
+        placeholder="Search posts..."
+    >
+
+    <button type="submit">Search</button>
+
+    <a href="/posts">Reset</a>
+</form>
+
     <table border="1">
        <tr>
         <td>ID</td>
@@ -23,6 +31,7 @@
        </tr>
    
     @foreach ($posts as $post)
+    
         <tr>
             <td>#{{$post['id']}}</td>
             <td> {{$post['title']}}</td>

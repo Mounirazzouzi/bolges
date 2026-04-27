@@ -10,19 +10,33 @@ use Illuminate\Support\Str;
 
 class PostController extends Controller
 {
-    public function index()
-    {
-        $
-        $posts = Post::where('status', 'published')
-            ->with(['user', 'categories', 'tags'])
-            ->withCount(['comments' => function ($q) {
-                $q->where('status', 'approved');
-            }])
-            ->orderBy('published_at', 'desc')
-            ->paginate(10);
+    public function index(Request $request)
+{
+    $search = request()->query('search');
+    $allowedSorts = ['id', 'name']; 
 
-        return view('posts.index', compact('posts'));
-    }
+    $sortBy = in_array($request->sort_by, $allowedSorts)
+        ? $request->sort_by
+        : 'id';
+
+    $order = $request->order === 'desc' ? 'desc' : 'asc';
+
+    $posts = Post::where('status', 'published')
+        ->when($search, function ($query, $search) {
+            $query->where('title', 'like', "%{$search}%");
+        })
+        ->with(['user', 'categories', 'tags'])
+        ->withCount([
+            'comments' => function ($q) {
+                $q->where('status', 'approved');
+            }
+        ])
+        ->orderBy('published_at', 'desc')
+        ->paginate(10)
+        ->withQueryString();
+
+    return view('posts.index', compact('posts', 'search'));
+}
 
     public function show($slug)
     {
